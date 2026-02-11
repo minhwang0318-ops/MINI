@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlowBudget · 나의 지출 & 소비 매니저</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar glass">
+        <div>
+          <p class="eyebrow">PERSONAL FINANCE</p>
+          <h1>FlowBudget</h1>
+        </div>
+        <div class="topbar-actions">
+          <button id="seedDemo" class="btn ghost">데모 데이터</button>
+          <button id="clearAll" class="btn ghost danger">초기화</button>
+        </div>
+      </header>
+
+      <main class="grid-layout">
+        <section class="panel glass form-panel">
+          <h2>지출/수입 기록</h2>
+          <form id="entryForm" autocomplete="off">
+            <label>
+              유형
+              <select id="type" required>
+                <option value="expense">지출</option>
+                <option value="income">수입</option>
+              </select>
+            </label>
+
+            <label>
+              카테고리
+              <select id="category" required></select>
+            </label>
+
+            <label>
+              금액 (원)
+              <input id="amount" type="number" min="1" step="100" placeholder="예: 15000" required />
+            </label>
+
+            <label>
+              날짜
+              <input id="date" type="date" required />
+            </label>
+
+            <label>
+              메모
+              <input id="note" type="text" maxlength="40" placeholder="예: 점심, OTT 결제" />
+            </label>
+
+            <button class="btn primary" type="submit">추가하기</button>
+          </form>
+        </section>
+
+        <section class="panel glass stats-panel">
+          <h2>이번 달 요약</h2>
+          <div class="cards">
+            <article class="stat-card">
+              <p>총 수입</p>
+              <strong id="incomeTotal">₩0</strong>
+            </article>
+            <article class="stat-card">
+              <p>총 지출</p>
+              <strong id="expenseTotal">₩0</strong>
+            </article>
+            <article class="stat-card">
+              <p>잔액</p>
+              <strong id="balanceTotal">₩0</strong>
+            </article>
+            <article class="stat-card pulse">
+              <p>오늘의 소비 지수</p>
+              <strong id="spendScore">0점</strong>
+            </article>
+          </div>
+          <div id="insight" class="insight">오늘 소비 패턴을 분석하고 있어요...</div>
+        </section>
+
+        <section class="panel glass chart-panel">
+          <div class="section-header">
+            <h2>카테고리별 지출</h2>
+            <span id="chartMonth"></span>
+          </div>
+          <div id="chart" class="bar-chart"></div>
+        </section>
+
+        <section class="panel glass history-panel">
+          <div class="section-header">
+            <h2>거래 내역</h2>
+            <select id="filterType">
+              <option value="all">전체 보기</option>
+              <option value="expense">지출만</option>
+              <option value="income">수입만</option>
+            </select>
+          </div>
+          <ul id="historyList" class="history-list"></ul>
+        </section>
+      </main>
+    </div>
+
+    <template id="historyItemTemplate">
+      <li class="history-item">
+        <div class="history-main">
+          <p class="history-title"></p>
+          <small class="history-date"></small>
+        </div>
+        <div class="history-right">
+          <strong class="history-amount"></strong>
+          <button class="icon-btn" title="삭제">✕</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
